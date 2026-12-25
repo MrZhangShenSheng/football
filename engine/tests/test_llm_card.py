@@ -122,12 +122,16 @@ def test_context_filters_post_match(tmp_path):
     assert card["layers"]["context"]["status"] == "ok"
 
 
-def test_kickoff_at_from_business_date(tmp_path):
+def test_kickoff_at_from_business_date(tmp_path, monkeypatch):
     """kickoffAt=businessDate+matchTime 拼接（2026-10-16）。
 
     体彩 matchTime 只有时分秒（实测 '17:00:00'/'00:30:00'），日期在 matchDays[].businessDate。
     不拼就拿纯时间当边界比：'2026-10-16T12:00:00' vs '17:00:00' 裸比 '2'>'1' 恒真,
     时间闸把整轮赛前情报误判成赛后全丢（比旧口径更糟的静默错误）。"""
+    import llm_card
+    # 本用例验证 businessDate 退化路径；真实 sporttery 索引优先级由下一条测试覆盖。
+    # 置空全局索引，避免“周五002”随当前缓存跨周复用而污染历史测试日期。
+    monkeypatch.setattr(llm_card, "_match_date_index", lambda: {})
     from llm_card import build_card as bc
     # 凌晨场：售 10-16、开赛 10-17 00:30（businessDate 才是开赛日,saleDate 不是）
     c = bc("2026-10-16",
