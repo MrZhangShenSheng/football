@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-25T11:09:55",
+  "protocol": {
+    "predictionTime": "每场开赛前最后一个 HAD 快照；开赛后信息排除",
+    "primaryMetric": "样本外逐场配对 logloss 改善",
+    "secondaryMetrics": [
+      "rps",
+      "brier",
+      "accuracy"
+    ],
+    "bootstrap": {
+      "B": 2000,
+      "seed": 20261225
+    },
+    "decisionBoundary": "PASS 才可考虑进入影子预测；本报告不直接改生产概率"
+  },
+  "data": {
+    "files": 23,
+    "records": 325,
+    "absorptionEligible": 238,
+    "residualEligible": 238,
+    "sequentialExclusions": {
+      "noLineup": 70,
+      "noResult": 2,
+      "noEarlyOdds": 15,
+      "noPreKickoffClose": 0,
+      "noEarlyInjury": 0,
+      "noCloseInjury": 0
+    }
+  },
+  "absorption": {
+    "earlyMarket": {
+      "n": 238,
+      "logloss": 0.9623529107909183,
+      "rps": 0.18867684191288758,
+      "brier": 0.5723193569466617,
+      "accuracy": 0.5714285714285714
+    },
+    "closeMarket": {
+      "n": 238,
+      "logloss": 0.9633465641145249,
+      "rps": 0.189033163870729,
+      "brier": 0.5730655596575318,
+      "accuracy": 0.5630252100840336
+    },
+    "paired": {
+      "n": 238,
+      "meanLoglossGain": -0.0009936533236064695,
+      "ci95": [
+        -0.0029747779987916363,
+        0.0009118104205697052
+      ],
+      "positiveMeans": "new_better"
+    },
+    "gate": {
+      "minN": 150
+    },
+    "verdict": "UNDETECTED"
+  },
+  "residual": {
+    "protocol": {
+      "features": [
+        "missingStartsDiff",
+        "goalkeeperDiff",
+        "lateMissingDiff"
+      ],
+      "l2": 20.0,
+      "minTrain": 120,
+      "minTestTotal": 80,
+      "nWindows": 2,
+      "passRule": "两个测试窗 gain 均>0，且合并配对 logloss 改善 CI95 下限>0"
+    },
+    "verdict": "NO_INCREMENT",
+    "n": 238,
+    "nTest": 111,
+    "folds": [
+      {
+        "fold": 1,
+        "nTrain": 127,
+        "nTest": 73,
+        "trainThrough": "2026-10-18 23:30",
+        "testFrom": "2026-10-19 00:00",
+        "testThrough": "2026-10-24 22:30",
+        "market": {
+          "n": 73,
+          "logloss": 1.1093745636200065,
+          "rps": 0.23300542149094544,
+          "brier": 0.674721115205019,
+          "accuracy": 0.4657534246575342
+        },
+        "residual": {
+          "n": 73,
+          "logloss": 1.1113578516751568,
+          "rps": 0.23260943375578802,
+          "brier": 0.673394325353473,
+          "accuracy": 0.4794520547945205
+        },
+        "paired": {
+          "n": 73,
+          "meanLoglossGain": -0.0019832880551501684,
+          "ci95": [
+            -0.020122603431410608,
+            0.017168837870804612
+          ],
+          "positiveMeans": "new_better"
+        },
+        "optimization": {
+          "iterations": 7,
+          "objective": 0.8988772193785804
+        },
+        "thetaHomeDrawVsAway": [
+          [
+            0.09212842828415173,
+            -0.0011241895565561222,
+            -0.10138145968869709,
+            -0.0005624503710973787
+          ],
+          [
+            0.20591175196491973,
+            -0.028160507443199718,
+            -0.008413847906671493,
+            -0.00869605593481038
+          ]
+        ],
+        "maxProbabilityShift": 0.05624274629970771
+      },
+      {
+        "fold": 2,
+        "nTrain": 200,
+        "nTest": 38,
+        "trainThrough": "2026-10-24 22:30",
+        "testFrom": "2026-10-25 00:00",
+        "testThrough": "2026-10-27 04:00",
+        "market": {
+          "n": 38,
+          "logloss": 0.8849046913502958,
+          "rps": 0.16220463892862588,
+          "brier": 0.5197229784661628,
+          "accuracy": 0.5789473684210527
+        },
+        "residual": {
+          "n": 38,
+          "logloss": 0.8781222106162384,
+          "rps": 0.16255487315171466,
+          "brier": 0.5171602341411943,
+          "accuracy": 0.5526315789473685
+        },
+        "paired": {
+          "n": 38,
+          "meanLoglossGain": 0.006782480734057119,
+          "ci95": [
+            -0.026622879977078715,
+            0.04365234819776497
+          ],
+          "positiveMeans": "new_better"
+        },
+        "optimization": {
+          "iterations": 6,
+          "objective": 0.9720879825560127
+        },
+        "thetaHomeDrawVsAway": [
+          [
+            -0.048783430709012345,
+            0.045156780782734246,
+            -0.07100476530066865,
+            -0.025776985211835978
+          ],
+          [
+            0.1783095949493316,
+            0.11009536001759364,
+            -0.08177869259004689,
+            0.02301812280015776
+          ]
+        ],
+        "maxProbabilityShift": 0.08844081486091915
+      }
+    ],
+    "market": {
+      "n": 111,
+      "logloss": 1.0325290217619074,
+      "rps": 0.2087673157488901,
+      "brier": 0.6216586900151401,
+      "accuracy": 0.5045045045045045
+    },
+    "residual": {
+      "n": 111,
+      "logloss": 1.031511415997329,
+      "rps": 0.2086267913868259,
+      "brier": 0.6199087806141342,
+      "accuracy": 0.5045045045045045
+    },
+    "paired": {
+      "n": 111,
+      "meanLoglossGain": 0.0010176057645784526,
+      "ci95": [
+        -0.015458898893701242,
+        0.019035557420585558
+      ],
+      "positiveMeans": "new_better"
+    }
+  }
+}
